@@ -66,6 +66,13 @@ export default function Page() {
     setCurrentISODatetime(newISODatetime)
   }
 
+  const changeTz = (tz: string) => {
+    setCurrentTz(tz)
+    setCurrentTimestamp(currentTimestamp.clone().tz(tz))
+    setCurrentDatetime(currentDatetime.clone().tz(tz))
+    setCurrentISODatetime(currentISODatetime.clone().tz(tz))
+  }
+
   const changeTimestap = (timestamp: moment.Moment) => {
     setCurrentTimestamp(timestamp.tz(currentTz))
   }
@@ -109,7 +116,7 @@ export default function Page() {
               </div>
             </div>
             <div className="flex gap-x-1 mb-3">
-              <TimezoneSelector timezones={timezones} currentTz={currentTz} setCurrentTz={setCurrentTz} />
+              <TimezoneSelector timezones={timezones} currentTz={currentTz} setCurrentTz={changeTz} />
               <Button variant="outline" onClick={() => reset()}>Reset</Button>
             </div>
             <div>
