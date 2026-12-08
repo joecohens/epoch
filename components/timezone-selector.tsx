@@ -67,7 +67,7 @@ export default function TimezoneSelector({ timezones, currentTz, setCurrentTz }:
                     // currentValue is in the format of "(UTC+00:00) timezone/name"
                     // we only want the timezone/name part
                     currentValue = currentValue.split(" ")[1]
-                    setCurrentTz(currentValue === value ? "" : currentValue)
+                    setCurrentTz(currentValue)
                     setOpen(false)
                   }}
                 >
